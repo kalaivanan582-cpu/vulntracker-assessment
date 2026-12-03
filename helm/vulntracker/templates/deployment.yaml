@@ -40,8 +40,6 @@ spec:
             # Secrets are read from files mounted from the secrets-manager-backed Secret.
             - name: SECRET_KEY_FILE
               value: {{ .Values.secretsMountPath }}/secret_key
-            - name: ADMIN_API_KEY_FILE
-              value: {{ .Values.secretsMountPath }}/admin_api_key
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
