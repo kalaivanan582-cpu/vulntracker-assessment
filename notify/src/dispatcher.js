@@ -7,8 +7,8 @@ async function dispatch(webhook, payload) {
       await axios.post(webhook.url, payload, {
         timeout: config.TIMEOUT_MS,
         headers: {
+          // Never attach internal credentials: webhook URLs are caller-supplied third-party endpoints.
           'Content-Type': 'application/json',
-          'X-Service-Key': config.SERVICE_KEY,
         },
       });
       return { webhookId: webhook.id, success: true, attempt };
