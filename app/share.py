@@ -8,17 +8,21 @@ Security properties:
     with bcrypt's constant-time verify.
   * Failed password attempts are throttled per link (in-memory, per process).
   * Only a whitelist of scan fields is returned (no owner_id, no remediation notes).
-  * Responses are marked non-cacheable and send no Referer.
-  * Tokens and passwords are never logged.
+  * Every response from the public endpoint, including errors, is marked
+    non-cacheable and sends no Referer.
+  * Tokens and passwords never reach the logs: the uvicorn access log (which records
+    the full request line, including the token path and ?password=) is redacted.
 """
 import hashlib
+import logging
+import re
 import secrets
 import threading
 import time
 from datetime import datetime, timedelta
 from typing import Optional
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
 
@@ -35,12 +39,49 @@ LOCKOUT_WINDOW_SECONDS = 15 * 60
 MIN_PASSWORD_LEN = 8
 MAX_PASSWORD_BYTES = 72  # bcrypt ignores anything beyond 72 bytes
 
-def _not_found() -> HTTPException:
-    return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Share link not found or expired")
+NO_STORE_HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
 
+# --- log redaction -----------------------------------------------------------
+_TOKEN_IN_PATH = re.compile(r"(/share/)[^/?\s\"]+")
+_PASSWORD_IN_QUERY = re.compile(r"([?&]password=)[^&\s\"]*")
+
+
+def redact_share_secrets(text: str) -> str:
+    """Mask share tokens and passwords in a request line such as '/share/<token>?password=...'."""
+    return _PASSWORD_IN_QUERY.sub(r"\1[REDACTED]", _TOKEN_IN_PATH.sub(r"\1[REDACTED]", text))
+
+
+class RedactShareSecretsFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord) -> bool:
+        if isinstance(record.args, tuple):
+            record.args = tuple(
+                redact_share_secrets(a) if isinstance(a, str) else a for a in record.args
+            )
+        elif isinstance(record.msg, str):
+            record.msg = redact_share_secrets(record.msg)
+        return True
+
+
+def _install_log_redaction() -> None:
+    logger = logging.getLogger("uvicorn.access")
+    if not any(isinstance(f, RedactShareSecretsFilter) for f in logger.filters):
+        logger.addFilter(RedactShareSecretsFilter())
+
+
+_install_log_redaction()
+
+# --- lockout state -----------------------------------------------------------
 # token_hash -> (failure_count, window_start_monotonic)
 _failed_attempts: dict = {}
 _failed_lock = threading.Lock()
+
+
+def _error(status_code: int, detail: str) -> HTTPException:
+    return HTTPException(status_code=status_code, detail=detail, headers=NO_STORE_HEADERS)
+
+
+def _not_found() -> HTTPException:
+    return _error(404, "Share link not found or expired")
 
 
 def _utcnow() -> datetime:
@@ -133,8 +174,7 @@ def view_shared_scan(
     password: Optional[str] = Query(default=None, max_length=256),
     db: Session = Depends(get_db),
 ):
-    response.headers["Cache-Control"] = "no-store"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers.update(NO_STORE_HEADERS)
 
     token_hash = _hash_token(token)
     link = db.query(models.ShareLink).filter(models.ShareLink.token_hash == token_hash).first()
@@ -143,15 +183,15 @@ def view_shared_scan(
 
     if link.password_hash:
         if _is_locked(token_hash):
-            raise HTTPException(status_code=429, detail="Too many failed attempts, try again later")
+            raise _error(429, "Too many failed attempts, try again later")
         if password is None:
-            raise HTTPException(status_code=401, detail="Password required")
+            raise _error(401, "Password required")
         ok = len(password.encode("utf-8")) <= MAX_PASSWORD_BYTES and pwd_context.verify(
             password, link.password_hash
         )
         if not ok:
             _record_failure(token_hash)
-            raise HTTPException(status_code=403, detail="Incorrect password")
+            raise _error(403, "Incorrect password")
         _clear_failures(token_hash)
 
     scan = db.query(models.ScanResult).filter(models.ScanResult.id == link.scan_id).first()
