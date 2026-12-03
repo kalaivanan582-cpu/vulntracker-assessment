@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "vulntracker.fullname" . }}
+  labels: {{- include "vulntracker.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {{- include "vulntracker.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "vulntracker.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "vulntracker.fullname" . }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: {{ include "vulntracker.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            # Non-secret settings only.
+            - name: PUBLIC_BASE_URL
+              value: {{ .Values.publicBaseUrl | quote }}
+            - name: NOTIFY_SERVICE_URL
+              value: {{ .Values.config.notifyServiceUrl | quote }}
+            - name: DATABASE_URL
+              value: "sqlite:////data/vulntracker.db"
+            # Secrets are read from files mounted from the secrets-manager-backed Secret.
+            - name: SECRET_KEY_FILE
+              value: {{ .Values.secretsMountPath }}/secret_key
+            - name: ADMIN_API_KEY_FILE
+              value: {{ .Values.secretsMountPath }}/admin_api_key
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            privileged: false
+            capabilities:
+              drop: ["ALL"]
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 3
+            failureThreshold: 20
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 20
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: tmp, mountPath: /tmp }
+            {{- if .Values.externalSecrets.enabled }}
+            - { name: secrets, mountPath: {{ .Values.secretsMountPath }}, readOnly: true }
+            {{- end }}
+      volumes:
+        - name: data
+          emptyDir: { sizeLimit: {{ .Values.dataVolumeSizeLimit }} }
+        - name: tmp
+          emptyDir: { sizeLimit: 16Mi }
+        {{- if .Values.externalSecrets.enabled }}
+        - name: secrets
+          secret:
+            secretName: {{ include "vulntracker.fullname" . }}-secrets
+            defaultMode: 0440
+        {{- end }}

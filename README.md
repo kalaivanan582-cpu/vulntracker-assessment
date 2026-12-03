@@ -215,3 +215,30 @@ We are not grading on volume. We are grading on judgment.
 - **Communication**: Would a non-technical executive understand your summary?
 
 Good luck. If anything in the brief is ambiguous, document your assumption and proceed.
+
+---
+
+## Docker
+
+Build and run the API (from the repo root):
+
+```bash
+docker build -t vulntracker:1.0.0 .
+docker run --rm -p 8000:8000 vulntracker:1.0.0
+```
+
+Then open http://localhost:8000/docs. The image runs as a non-root user (UID 10001),
+has a built-in `HEALTHCHECK` on `/health`, and stores its SQLite database in `/data`.
+No secrets are baked into the image. Set `PUBLIC_BASE_URL` to control the base of
+share links (default `http://localhost:8000`; it is never taken from the request Host header):
+
+```bash
+docker run --rm -p 8000:8000 -e PUBLIC_BASE_URL=https://vulntracker.example.com vulntracker:1.0.0
+```
+
+## Kubernetes (Helm)
+
+```bash
+helm lint helm/vulntracker
+helm template vulntracker helm/vulntracker --namespace vulntracker
+```

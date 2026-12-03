@@ -7,7 +7,7 @@
 #   docker buildx imagetools inspect python:3.11-slim-bookworm   (or: skopeo inspect)
 #   -> PYTHON_IMAGE=python:3.11-slim-bookworm@sha256:<digest>
 # ---------------------------------------------------------------------------
-ARG PYTHON_IMAGE=python:3.11-slim-bookworm
+ARG PYTHON_IMAGE=python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
 
 # ---- builder: resolve and install dependencies into an isolated venv --------
 FROM ${PYTHON_IMAGE} AS builder

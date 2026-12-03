@@ -1,0 +1,63 @@
+replicaCount: 1   # SQLite is single-writer. Raise only after moving to a networked database.
+
+image:
+  repository: ghcr.io/kalaivanan582-cpu/vulntracker
+  tag: "1.0.0"
+  digest: ""      # set to sha256:... in release pipelines; takes precedence over tag
+  pullPolicy: IfNotPresent
+
+service:
+  port: 8000
+
+# Public URL used when building share links (never taken from the Host header).
+publicBaseUrl: "https://vulntracker.example.com"
+
+# Non-secret configuration only. Secrets come from the secrets manager below.
+config:
+  notifyServiceUrl: "http://vulntracker-notify:3001"
+
+# --- Secrets: pulled from an external secrets manager by External Secrets Operator.
+# No secret value ever appears in this chart. The app reads each secret from a
+# file under secretsMountPath (SECRET_KEY_FILE, ...), not from environment variables.
+externalSecrets:
+  enabled: true
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: aws-secrets-manager
+  # Secrets Manager entry (JSON object with a key per secret), e.g. created with:
+  #   aws secretsmanager create-secret --name vulntracker/prod --secret-string '{"secret_key":"..."}'
+  remoteRef:
+    key: vulntracker/prod
+    properties: [secret_key, admin_api_key, notify_service_key]
+secretsMountPath: /var/run/secrets/vulntracker
+
+serviceAccount:
+  create: true
+  annotations: {}   # e.g. eks.amazonaws.com/role-arn for IRSA if the app ever calls AWS directly
+
+ingress:
+  enabled: true
+  className: nginx
+  host: vulntracker.example.com
+  tlsSecretName: vulntracker-tls
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+
+networkPolicy:
+  enabled: true
+  # Only pods in this namespace (the ingress controller) may reach the API.
+  ingressControllerNamespace: ingress-nginx
+  notifyPodLabels:
+    app.kubernetes.io/name: vulntracker-notify
+  notifyPort: 3001
+
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits:   { cpu: 500m, memory: 256Mi }
+
+podDisruptionBudget:
+  enabled: false   # a PDB on a single replica would block node drains
+
+dataVolumeSizeLimit: 256Mi   # ephemeral; see docs/remediation-plan.md (persistence)
