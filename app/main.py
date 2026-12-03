@@ -211,7 +211,9 @@ def search_scans(
 ):
     if not q or len(q) < 2:
         raise HTTPException(status_code=400, detail="Search query must be at least 2 characters")
-    results = search_scans_by_query(db, q)
+    if len(q) > 100:
+        raise HTTPException(status_code=400, detail="Search query must be at most 100 characters")
+    results = search_scans_by_query(db, q, current_user.id)
     return {"results": results, "count": len(results)}
 
 

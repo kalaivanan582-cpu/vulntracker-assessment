@@ -17,13 +17,20 @@ def get_db():
         db.close()
 
 
-def search_scans_by_query(db, query: str) -> list:
-    # Raw SQL used here for full-text search flexibility across multiple columns
-    sql = (
-        f"SELECT id, title, description, severity, status, cve_id, "
-        f"affected_component, owner_id, created_at FROM scan_results "
-        f"WHERE title LIKE '%{query}%' OR description LIKE '%{query}%' "
-        f"OR cve_id LIKE '%{query}%'"
+def _escape_like(value: str) -> str:
+    """Make LIKE wildcards in user input literal (used with ESCAPE '\\')."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def search_scans_by_query(db, query: str, owner_id: int) -> list:
+    """Search one user's scans. User input only ever travels as a bound parameter."""
+    sql = text(
+        "SELECT id, title, description, severity, status, cve_id, "
+        "affected_component, owner_id, created_at FROM scan_results "
+        "WHERE owner_id = :owner_id AND ("
+        "title LIKE :pattern ESCAPE '\\' OR "
+        "description LIKE :pattern ESCAPE '\\' OR "
+        "cve_id LIKE :pattern ESCAPE '\\')"
     )
-    result = db.execute(text(sql))
+    result = db.execute(sql, {"owner_id": owner_id, "pattern": f"%{_escape_like(query)}%"})
     return [dict(row._mapping) for row in result]
