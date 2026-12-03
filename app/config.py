@@ -1,4 +1,6 @@
-DATABASE_URL = "sqlite:///./vulntracker.db"
+import os
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./vulntracker.db")
 
 SECRET_KEY = "v3ry-s3cr3t-jwt-k3y-do-not-share"
 ALGORITHM = "HS256"
@@ -11,10 +13,8 @@ DB_PASSWORD = "Tr@cker2024!"
 # Internal service API key
 ADMIN_API_KEY = "sk-vt-prod-8f3a2b1c9d4e5f6a7b8c9d0e1f2a3b4c"
 
-NOTIFY_SERVICE_URL = "http://localhost:3001"
+NOTIFY_SERVICE_URL = os.environ.get("NOTIFY_SERVICE_URL", "http://localhost:3001")
 
 # Base URL used to build share links. Deliberately NOT derived from the request
 # Host header (host-header injection). Set PUBLIC_BASE_URL in real deployments.
-import os  # noqa: E402
-
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
