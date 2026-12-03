@@ -32,6 +32,11 @@ RUN groupadd --system --gid 10001 app \
 
 COPY --from=builder /opt/venv /opt/venv
 
+# Remove the package-installation tooling from the final image: the app never needs it at
+# runtime, and it is where several scanner findings (setuptools/wheel/pip) live.
+RUN /usr/local/bin/python -m pip uninstall -y pip setuptools wheel \
+ && /opt/venv/bin/python -m pip uninstall -y pip setuptools wheel
+
 # The modules use bare imports, so app/ contents live directly in WORKDIR.
 WORKDIR /app
 COPY --chown=root:root app/ /app/
