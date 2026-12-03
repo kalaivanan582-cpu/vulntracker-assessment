@@ -1,8 +1,12 @@
-fastapi==0.104.1
+# Direct runtime dependencies, pinned. Transitive packages that carried security fixes
+# (starlette, anyio) are pinned explicitly so a fresh build cannot silently regress.
+fastapi==0.165.0
+starlette==1.10.0
+anyio==4.16.0
 uvicorn[standard]==0.24.0
 sqlalchemy==2.0.36
-PyJWT==2.10.1
+PyJWT==2.15.1
 passlib[bcrypt]==1.7.4
-python-multipart==0.0.6
 bcrypt==4.0.1
+python-multipart==0.0.34
 httpx==0.25.2
