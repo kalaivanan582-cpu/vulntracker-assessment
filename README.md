@@ -224,7 +224,7 @@ Build and run the API (from the repo root):
 
 ```bash
 docker build -t vulntracker:1.0.0 .
-docker run --rm -p 8000:8000 vulntracker:1.0.0
+docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" vulntracker:1.0.0
 ```
 
 Then open http://localhost:8000/docs. The image runs as a non-root user (UID 10001),
@@ -233,7 +233,7 @@ No secrets are baked into the image. Set `PUBLIC_BASE_URL` to control the base o
 share links (default `http://localhost:8000`; it is never taken from the request Host header):
 
 ```bash
-docker run --rm -p 8000:8000 -e PUBLIC_BASE_URL=https://vulntracker.example.com vulntracker:1.0.0
+docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" -e PUBLIC_BASE_URL=https://vulntracker.example.com vulntracker:1.0.0
 ```
 
 ## Kubernetes (Helm)
