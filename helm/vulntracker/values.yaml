@@ -4,7 +4,7 @@ image:
   repository: ghcr.io/kalaivanan582-cpu/vulntracker
   tag: "1.0.0"
   digest: ""      # set to sha256:... in release pipelines; takes precedence over tag
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
 
 service:
   port: 8000

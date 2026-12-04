@@ -121,7 +121,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/ingress.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/ingress.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/ingress.yaml",
                 "repo_file_path": "/vulntracker/templates/ingress.yaml",
                 "file_line_range": [
                     3,
@@ -266,7 +266,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/ingress.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/ingress.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/ingress.yaml",
                 "repo_file_path": "/vulntracker/templates/ingress.yaml",
                 "file_line_range": [
                     3,
@@ -411,7 +411,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/ingress.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/ingress.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/ingress.yaml",
                 "repo_file_path": "/vulntracker/templates/ingress.yaml",
                 "file_line_range": [
                     3,
@@ -433,6 +433,83 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/prevent-nginx-ingress-annotation-snippets-which-contain-lua-code-execution",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_K8S_41",
+                "bc_check_id": "BC_K8S_38",
+                "check_name": "Ensure that default service accounts are not actively used",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        3,
+                        "apiVersion: v1\n"
+                    ],
+                    [
+                        4,
+                        "kind: ServiceAccount\n"
+                    ],
+                    [
+                        5,
+                        "metadata:\n"
+                    ],
+                    [
+                        6,
+                        "  name: release-name-vulntracker\n"
+                    ],
+                    [
+                        7,
+                        "  labels:\n"
+                    ],
+                    [
+                        8,
+                        "    app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        9,
+                        "    app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        10,
+                        "    app.kubernetes.io/version: \"1.0.0\"\n"
+                    ],
+                    [
+                        11,
+                        "    app.kubernetes.io/managed-by: Helm\n"
+                    ],
+                    [
+                        12,
+                        "automountServiceAccountToken: false\n"
+                    ]
+                ],
+                "file_path": "/vulntracker/templates/serviceaccount.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/serviceaccount.yaml",
+                "repo_file_path": "/vulntracker/templates/serviceaccount.yaml",
+                "file_line_range": [
+                    3,
+                    12
+                ],
+                "resource": "ServiceAccount.default.release-name-vulntracker",
+                "evaluations": {},
+                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultServiceAccount",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-38",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -588,7 +665,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -800,7 +877,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -977,7 +1054,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -1189,7 +1266,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -1366,7 +1443,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -1578,7 +1655,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -1755,7 +1832,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -1967,7 +2044,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -2144,7 +2221,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -2356,7 +2433,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -2533,7 +2610,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -2745,7 +2822,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -2922,7 +2999,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -3134,7 +3211,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -3311,7 +3388,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -3523,7 +3600,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -3700,7 +3777,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -3912,7 +3989,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -4089,7 +4166,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -4301,7 +4378,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -4478,7 +4555,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -4690,7 +4767,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -4867,7 +4944,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -5079,7 +5156,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -5256,7 +5333,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -5468,7 +5545,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -5645,7 +5722,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -5857,7 +5934,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -6034,7 +6111,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -6246,7 +6323,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -6423,7 +6500,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -6635,7 +6712,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -6812,7 +6889,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -7024,7 +7101,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -7201,7 +7278,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -7413,7 +7490,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -7590,7 +7667,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -7802,7 +7879,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -7979,7 +8056,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -8191,7 +8268,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -8368,7 +8445,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -8580,7 +8657,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -8757,7 +8834,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -8969,7 +9046,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -9146,7 +9223,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -9358,7 +9435,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -9535,7 +9612,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -9747,7 +9824,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -9924,7 +10001,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -10136,7 +10213,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -10313,7 +10390,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -10525,7 +10602,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -10702,7 +10779,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -10914,7 +10991,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -11091,7 +11168,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -11303,7 +11380,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -11480,7 +11557,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -11692,7 +11769,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -11869,7 +11946,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -12081,7 +12158,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -12258,7 +12335,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -12470,7 +12547,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -12647,7 +12724,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -12859,7 +12936,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -13036,7 +13113,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -13248,7 +13325,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -13425,7 +13502,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -13637,7 +13714,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -13814,7 +13891,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -14026,7 +14103,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -14203,7 +14280,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -14415,7 +14492,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -14592,7 +14669,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -14804,7 +14881,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -14981,7 +15058,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -15193,7 +15270,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -15370,7 +15447,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -15582,7 +15659,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -15759,7 +15836,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -15971,7 +16048,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -16148,7 +16225,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -16360,7 +16437,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -16537,7 +16614,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -16749,7 +16826,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -16926,7 +17003,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -17138,7 +17215,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -17315,7 +17392,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -17527,7 +17604,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -17704,7 +17781,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -17916,7 +17993,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -18093,7 +18170,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -18305,7 +18382,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -18482,7 +18559,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -18694,7 +18771,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -18716,6 +18793,395 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-25",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_K8S_15",
+                "bc_check_id": "BC_K8S_14",
+                "check_name": "Image Pull Policy should be Always",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        3,
+                        "apiVersion: apps/v1\n"
+                    ],
+                    [
+                        4,
+                        "kind: Deployment\n"
+                    ],
+                    [
+                        5,
+                        "metadata:\n"
+                    ],
+                    [
+                        6,
+                        "  name: release-name-vulntracker\n"
+                    ],
+                    [
+                        7,
+                        "  labels:\n"
+                    ],
+                    [
+                        8,
+                        "    app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        9,
+                        "    app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        10,
+                        "    app.kubernetes.io/version: \"1.0.0\"\n"
+                    ],
+                    [
+                        11,
+                        "    app.kubernetes.io/managed-by: Helm\n"
+                    ],
+                    [
+                        12,
+                        "spec:\n"
+                    ],
+                    [
+                        13,
+                        "  replicas: 1\n"
+                    ],
+                    [
+                        14,
+                        "  revisionHistoryLimit: 3\n"
+                    ],
+                    [
+                        15,
+                        "  selector:\n"
+                    ],
+                    [
+                        16,
+                        "    matchLabels:\n"
+                    ],
+                    [
+                        17,
+                        "      app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        18,
+                        "      app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        19,
+                        "  template:\n"
+                    ],
+                    [
+                        20,
+                        "    metadata:\n"
+                    ],
+                    [
+                        21,
+                        "      labels:\n"
+                    ],
+                    [
+                        22,
+                        "        app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        23,
+                        "        app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        24,
+                        "    spec:\n"
+                    ],
+                    [
+                        25,
+                        "      serviceAccountName: release-name-vulntracker\n"
+                    ],
+                    [
+                        26,
+                        "      automountServiceAccountToken: false\n"
+                    ],
+                    [
+                        27,
+                        "      enableServiceLinks: false\n"
+                    ],
+                    [
+                        28,
+                        "      securityContext:\n"
+                    ],
+                    [
+                        29,
+                        "        runAsNonRoot: true\n"
+                    ],
+                    [
+                        30,
+                        "        runAsUser: 10001\n"
+                    ],
+                    [
+                        31,
+                        "        runAsGroup: 10001\n"
+                    ],
+                    [
+                        32,
+                        "        fsGroup: 10001\n"
+                    ],
+                    [
+                        33,
+                        "        seccompProfile:\n"
+                    ],
+                    [
+                        34,
+                        "          type: RuntimeDefault\n"
+                    ],
+                    [
+                        35,
+                        "      containers:\n"
+                    ],
+                    [
+                        36,
+                        "        - name: api\n"
+                    ],
+                    [
+                        37,
+                        "          image: \"ghcr.io/kalaivanan582-cpu/vulntracker:1.0.0\"\n"
+                    ],
+                    [
+                        38,
+                        "          imagePullPolicy: Always\n"
+                    ],
+                    [
+                        39,
+                        "          ports:\n"
+                    ],
+                    [
+                        40,
+                        "            - name: http\n"
+                    ],
+                    [
+                        41,
+                        "              containerPort: 8000\n"
+                    ],
+                    [
+                        42,
+                        "          env:\n"
+                    ],
+                    [
+                        43,
+                        "            # Non-secret settings only.\n"
+                    ],
+                    [
+                        44,
+                        "            - name: PUBLIC_BASE_URL\n"
+                    ],
+                    [
+                        45,
+                        "              value: \"https://vulntracker.example.com\"\n"
+                    ],
+                    [
+                        46,
+                        "            - name: NOTIFY_SERVICE_URL\n"
+                    ],
+                    [
+                        47,
+                        "              value: \"http://vulntracker-notify:3001\"\n"
+                    ],
+                    [
+                        48,
+                        "            - name: DATABASE_URL\n"
+                    ],
+                    [
+                        49,
+                        "              value: \"sqlite:////data/vulntracker.db\"\n"
+                    ],
+                    [
+                        50,
+                        "            # Secrets are read from files mounted from the secrets-manager-backed Secret.\n"
+                    ],
+                    [
+                        51,
+                        "            - name: SECRET_KEY_FILE\n"
+                    ],
+                    [
+                        52,
+                        "              value: /var/run/secrets/vulntracker/secret_key\n"
+                    ],
+                    [
+                        53,
+                        "          securityContext:\n"
+                    ],
+                    [
+                        54,
+                        "            allowPrivilegeEscalation: false\n"
+                    ],
+                    [
+                        55,
+                        "            readOnlyRootFilesystem: true\n"
+                    ],
+                    [
+                        56,
+                        "            privileged: false\n"
+                    ],
+                    [
+                        57,
+                        "            capabilities:\n"
+                    ],
+                    [
+                        58,
+                        "              drop: [\"ALL\"]\n"
+                    ],
+                    [
+                        59,
+                        "          resources:\n"
+                    ],
+                    [
+                        60,
+                        "            limits:\n"
+                    ],
+                    [
+                        61,
+                        "              cpu: 500m\n"
+                    ],
+                    [
+                        62,
+                        "              memory: 256Mi\n"
+                    ],
+                    [
+                        63,
+                        "            requests:\n"
+                    ],
+                    [
+                        64,
+                        "              cpu: 100m\n"
+                    ],
+                    [
+                        65,
+                        "              memory: 128Mi\n"
+                    ],
+                    [
+                        66,
+                        "          startupProbe:\n"
+                    ],
+                    [
+                        67,
+                        "            httpGet: { path: /health, port: http }\n"
+                    ],
+                    [
+                        68,
+                        "            periodSeconds: 3\n"
+                    ],
+                    [
+                        69,
+                        "            failureThreshold: 20\n"
+                    ],
+                    [
+                        70,
+                        "          livenessProbe:\n"
+                    ],
+                    [
+                        71,
+                        "            httpGet: { path: /health, port: http }\n"
+                    ],
+                    [
+                        72,
+                        "            periodSeconds: 20\n"
+                    ],
+                    [
+                        73,
+                        "            timeoutSeconds: 3\n"
+                    ],
+                    [
+                        74,
+                        "          readinessProbe:\n"
+                    ],
+                    [
+                        75,
+                        "            httpGet: { path: /health, port: http }\n"
+                    ],
+                    [
+                        76,
+                        "            periodSeconds: 10\n"
+                    ],
+                    [
+                        77,
+                        "            timeoutSeconds: 3\n"
+                    ],
+                    [
+                        78,
+                        "          volumeMounts:\n"
+                    ],
+                    [
+                        79,
+                        "            - { name: data, mountPath: /data }\n"
+                    ],
+                    [
+                        80,
+                        "            - { name: tmp, mountPath: /tmp }\n"
+                    ],
+                    [
+                        81,
+                        "            - { name: secrets, mountPath: /var/run/secrets/vulntracker, readOnly: true }\n"
+                    ],
+                    [
+                        82,
+                        "      volumes:\n"
+                    ],
+                    [
+                        83,
+                        "        - name: data\n"
+                    ],
+                    [
+                        84,
+                        "          emptyDir: { sizeLimit: 256Mi }\n"
+                    ],
+                    [
+                        85,
+                        "        - name: tmp\n"
+                    ],
+                    [
+                        86,
+                        "          emptyDir: { sizeLimit: 16Mi }\n"
+                    ],
+                    [
+                        87,
+                        "        - name: secrets\n"
+                    ],
+                    [
+                        88,
+                        "          secret:\n"
+                    ],
+                    [
+                        89,
+                        "            secretName: release-name-vulntracker-secrets\n"
+                    ],
+                    [
+                        90,
+                        "            defaultMode: 0440\n"
+                    ]
+                ],
+                "file_path": "/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
+                "repo_file_path": "/vulntracker/templates/deployment.yaml",
+                "file_line_range": [
+                    3,
+                    90
+                ],
+                "resource": "Deployment.default.release-name-vulntracker",
+                "evaluations": {},
+                "check_class": "checkov.kubernetes.checks.resource.k8s.ImagePullPolicyAlways",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-14",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -18871,7 +19337,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -19083,7 +19549,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -19260,7 +19726,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -19472,7 +19938,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -19649,7 +20115,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -19861,7 +20327,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -20038,7 +20504,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -20250,7 +20716,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -20427,7 +20893,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -20639,7 +21105,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -20816,7 +21282,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -21028,7 +21494,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -21205,7 +21671,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -21417,7 +21883,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -21594,7 +22060,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -21806,7 +22272,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -21983,7 +22449,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -22195,7 +22661,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -22372,7 +22838,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -22584,7 +23050,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -22761,7 +23227,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -22973,7 +23439,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -23150,7 +23616,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -23362,7 +23828,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -23539,7 +24005,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -23751,7 +24217,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -23928,7 +24394,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -24140,7 +24606,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -24317,7 +24783,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -24529,7 +24995,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -24706,7 +25172,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -24918,7 +25384,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -25095,7 +25561,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -25307,7 +25773,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -25484,7 +25950,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -25696,7 +26162,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -25873,7 +26339,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -26085,7 +26551,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -26262,7 +26728,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -26474,7 +26940,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -26651,7 +27117,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -26863,7 +27329,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -27040,7 +27506,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -27252,7 +27718,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -27429,7 +27895,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -27641,7 +28107,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -27818,7 +28284,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -28030,7 +28496,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -28207,7 +28673,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -28419,7 +28885,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -28596,7 +29062,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -28808,7 +29274,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -28985,7 +29451,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -29197,7 +29663,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -29374,7 +29840,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -29586,7 +30052,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -29763,7 +30229,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -29975,7 +30441,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -30152,7 +30618,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -30364,7 +30830,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -30541,7 +31007,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -30753,7 +31219,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -30930,7 +31396,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -31142,7 +31608,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -31319,7 +31785,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -31531,7 +31997,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -31708,7 +32174,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -31920,7 +32386,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -32097,7 +32563,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -32309,7 +32775,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -32486,7 +32952,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -32698,7 +33164,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -32875,7 +33341,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -33087,7 +33553,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -33264,7 +33730,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -33476,7 +33942,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -33498,83 +33964,6 @@
                 "vulnerability_details": null,
                 "connected_node": null,
                 "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-32",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV_K8S_41",
-                "bc_check_id": "BC_K8S_38",
-                "check_name": "Ensure that default service accounts are not actively used",
-                "check_result": {
-                    "result": "PASSED",
-                    "evaluated_keys": []
-                },
-                "code_block": [
-                    [
-                        3,
-                        "apiVersion: v1\n"
-                    ],
-                    [
-                        4,
-                        "kind: ServiceAccount\n"
-                    ],
-                    [
-                        5,
-                        "metadata:\n"
-                    ],
-                    [
-                        6,
-                        "  name: release-name-vulntracker\n"
-                    ],
-                    [
-                        7,
-                        "  labels:\n"
-                    ],
-                    [
-                        8,
-                        "    app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        9,
-                        "    app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        10,
-                        "    app.kubernetes.io/version: \"1.0.0\"\n"
-                    ],
-                    [
-                        11,
-                        "    app.kubernetes.io/managed-by: Helm\n"
-                    ],
-                    [
-                        12,
-                        "automountServiceAccountToken: false\n"
-                    ]
-                ],
-                "file_path": "/vulntracker/templates/serviceaccount.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/serviceaccount.yaml",
-                "repo_file_path": "/vulntracker/templates/serviceaccount.yaml",
-                "file_line_range": [
-                    3,
-                    12
-                ],
-                "resource": "ServiceAccount.default.release-name-vulntracker",
-                "evaluations": {},
-                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultServiceAccount",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-38",
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
@@ -33732,7 +34121,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -33944,7 +34333,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -34091,13 +34480,199 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/ingress.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/ingress.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/ingress.yaml",
                 "repo_file_path": "/vulntracker/templates/ingress.yaml",
                 "file_line_range": [
                     3,
                     29
                 ],
                 "resource": "Ingress.default.release-name-vulntracker",
+                "evaluations": {},
+                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_K8S_21",
+                "bc_check_id": "BC_K8S_20",
+                "check_name": "The default namespace should not be used",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        3,
+                        "apiVersion: v1\n"
+                    ],
+                    [
+                        4,
+                        "kind: Service\n"
+                    ],
+                    [
+                        5,
+                        "metadata:\n"
+                    ],
+                    [
+                        6,
+                        "  name: release-name-vulntracker\n"
+                    ],
+                    [
+                        7,
+                        "  labels:\n"
+                    ],
+                    [
+                        8,
+                        "    app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        9,
+                        "    app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        10,
+                        "    app.kubernetes.io/version: \"1.0.0\"\n"
+                    ],
+                    [
+                        11,
+                        "    app.kubernetes.io/managed-by: Helm\n"
+                    ],
+                    [
+                        12,
+                        "spec:\n"
+                    ],
+                    [
+                        13,
+                        "  type: ClusterIP\n"
+                    ],
+                    [
+                        14,
+                        "  selector:\n"
+                    ],
+                    [
+                        15,
+                        "    app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        16,
+                        "    app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        17,
+                        "  ports:\n"
+                    ],
+                    [
+                        18,
+                        "    - name: http\n"
+                    ],
+                    [
+                        19,
+                        "      port: 8000\n"
+                    ],
+                    [
+                        20,
+                        "      targetPort: http\n"
+                    ]
+                ],
+                "file_path": "/vulntracker/templates/service.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/service.yaml",
+                "repo_file_path": "/vulntracker/templates/service.yaml",
+                "file_line_range": [
+                    3,
+                    20
+                ],
+                "resource": "Service.default.release-name-vulntracker",
+                "evaluations": {},
+                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": null
+            },
+            {
+                "check_id": "CKV_K8S_21",
+                "bc_check_id": "BC_K8S_20",
+                "check_name": "The default namespace should not be used",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        3,
+                        "apiVersion: v1\n"
+                    ],
+                    [
+                        4,
+                        "kind: ServiceAccount\n"
+                    ],
+                    [
+                        5,
+                        "metadata:\n"
+                    ],
+                    [
+                        6,
+                        "  name: release-name-vulntracker\n"
+                    ],
+                    [
+                        7,
+                        "  labels:\n"
+                    ],
+                    [
+                        8,
+                        "    app.kubernetes.io/name: vulntracker\n"
+                    ],
+                    [
+                        9,
+                        "    app.kubernetes.io/instance: release-name\n"
+                    ],
+                    [
+                        10,
+                        "    app.kubernetes.io/version: \"1.0.0\"\n"
+                    ],
+                    [
+                        11,
+                        "    app.kubernetes.io/managed-by: Helm\n"
+                    ],
+                    [
+                        12,
+                        "automountServiceAccountToken: false\n"
+                    ]
+                ],
+                "file_path": "/vulntracker/templates/serviceaccount.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/serviceaccount.yaml",
+                "repo_file_path": "/vulntracker/templates/serviceaccount.yaml",
+                "file_line_range": [
+                    3,
+                    12
+                ],
+                "resource": "ServiceAccount.default.release-name-vulntracker",
                 "evaluations": {},
                 "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
                 "fixed_definition": null,
@@ -34268,7 +34843,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -34480,7 +35055,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -34659,7 +35234,7 @@
                     ],
                     [
                         38,
-                        "          imagePullPolicy: IfNotPresent\n"
+                        "          imagePullPolicy: Always\n"
                     ],
                     [
                         39,
@@ -34871,7 +35446,7 @@
                     ]
                 ],
                 "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
+                "file_abs_path": "/tmp/tmpurrkj131/vulntracker/templates/deployment.yaml",
                 "repo_file_path": "/vulntracker/templates/deployment.yaml",
                 "file_line_range": [
                     3,
@@ -34896,592 +35471,14 @@
                 "details": [],
                 "check_len": null,
                 "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV_K8S_15",
-                "bc_check_id": "BC_K8S_14",
-                "check_name": "Image Pull Policy should be Always",
-                "check_result": {
-                    "result": "FAILED",
-                    "evaluated_keys": [
-                        "spec/template/spec/containers/[0]/image",
-                        "spec/template/spec/containers/[0]/imagePullPolicy"
-                    ]
-                },
-                "code_block": [
-                    [
-                        3,
-                        "apiVersion: apps/v1\n"
-                    ],
-                    [
-                        4,
-                        "kind: Deployment\n"
-                    ],
-                    [
-                        5,
-                        "metadata:\n"
-                    ],
-                    [
-                        6,
-                        "  name: release-name-vulntracker\n"
-                    ],
-                    [
-                        7,
-                        "  labels:\n"
-                    ],
-                    [
-                        8,
-                        "    app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        9,
-                        "    app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        10,
-                        "    app.kubernetes.io/version: \"1.0.0\"\n"
-                    ],
-                    [
-                        11,
-                        "    app.kubernetes.io/managed-by: Helm\n"
-                    ],
-                    [
-                        12,
-                        "spec:\n"
-                    ],
-                    [
-                        13,
-                        "  replicas: 1\n"
-                    ],
-                    [
-                        14,
-                        "  revisionHistoryLimit: 3\n"
-                    ],
-                    [
-                        15,
-                        "  selector:\n"
-                    ],
-                    [
-                        16,
-                        "    matchLabels:\n"
-                    ],
-                    [
-                        17,
-                        "      app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        18,
-                        "      app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        19,
-                        "  template:\n"
-                    ],
-                    [
-                        20,
-                        "    metadata:\n"
-                    ],
-                    [
-                        21,
-                        "      labels:\n"
-                    ],
-                    [
-                        22,
-                        "        app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        23,
-                        "        app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        24,
-                        "    spec:\n"
-                    ],
-                    [
-                        25,
-                        "      serviceAccountName: release-name-vulntracker\n"
-                    ],
-                    [
-                        26,
-                        "      automountServiceAccountToken: false\n"
-                    ],
-                    [
-                        27,
-                        "      enableServiceLinks: false\n"
-                    ],
-                    [
-                        28,
-                        "      securityContext:\n"
-                    ],
-                    [
-                        29,
-                        "        runAsNonRoot: true\n"
-                    ],
-                    [
-                        30,
-                        "        runAsUser: 10001\n"
-                    ],
-                    [
-                        31,
-                        "        runAsGroup: 10001\n"
-                    ],
-                    [
-                        32,
-                        "        fsGroup: 10001\n"
-                    ],
-                    [
-                        33,
-                        "        seccompProfile:\n"
-                    ],
-                    [
-                        34,
-                        "          type: RuntimeDefault\n"
-                    ],
-                    [
-                        35,
-                        "      containers:\n"
-                    ],
-                    [
-                        36,
-                        "        - name: api\n"
-                    ],
-                    [
-                        37,
-                        "          image: \"ghcr.io/kalaivanan582-cpu/vulntracker:1.0.0\"\n"
-                    ],
-                    [
-                        38,
-                        "          imagePullPolicy: IfNotPresent\n"
-                    ],
-                    [
-                        39,
-                        "          ports:\n"
-                    ],
-                    [
-                        40,
-                        "            - name: http\n"
-                    ],
-                    [
-                        41,
-                        "              containerPort: 8000\n"
-                    ],
-                    [
-                        42,
-                        "          env:\n"
-                    ],
-                    [
-                        43,
-                        "            # Non-secret settings only.\n"
-                    ],
-                    [
-                        44,
-                        "            - name: PUBLIC_BASE_URL\n"
-                    ],
-                    [
-                        45,
-                        "              value: \"https://vulntracker.example.com\"\n"
-                    ],
-                    [
-                        46,
-                        "            - name: NOTIFY_SERVICE_URL\n"
-                    ],
-                    [
-                        47,
-                        "              value: \"http://vulntracker-notify:3001\"\n"
-                    ],
-                    [
-                        48,
-                        "            - name: DATABASE_URL\n"
-                    ],
-                    [
-                        49,
-                        "              value: \"sqlite:////data/vulntracker.db\"\n"
-                    ],
-                    [
-                        50,
-                        "            # Secrets are read from files mounted from the secrets-manager-backed Secret.\n"
-                    ],
-                    [
-                        51,
-                        "            - name: SECRET_KEY_FILE\n"
-                    ],
-                    [
-                        52,
-                        "              value: /var/run/secrets/vulntracker/secret_key\n"
-                    ],
-                    [
-                        53,
-                        "          securityContext:\n"
-                    ],
-                    [
-                        54,
-                        "            allowPrivilegeEscalation: false\n"
-                    ],
-                    [
-                        55,
-                        "            readOnlyRootFilesystem: true\n"
-                    ],
-                    [
-                        56,
-                        "            privileged: false\n"
-                    ],
-                    [
-                        57,
-                        "            capabilities:\n"
-                    ],
-                    [
-                        58,
-                        "              drop: [\"ALL\"]\n"
-                    ],
-                    [
-                        59,
-                        "          resources:\n"
-                    ],
-                    [
-                        60,
-                        "            limits:\n"
-                    ],
-                    [
-                        61,
-                        "              cpu: 500m\n"
-                    ],
-                    [
-                        62,
-                        "              memory: 256Mi\n"
-                    ],
-                    [
-                        63,
-                        "            requests:\n"
-                    ],
-                    [
-                        64,
-                        "              cpu: 100m\n"
-                    ],
-                    [
-                        65,
-                        "              memory: 128Mi\n"
-                    ],
-                    [
-                        66,
-                        "          startupProbe:\n"
-                    ],
-                    [
-                        67,
-                        "            httpGet: { path: /health, port: http }\n"
-                    ],
-                    [
-                        68,
-                        "            periodSeconds: 3\n"
-                    ],
-                    [
-                        69,
-                        "            failureThreshold: 20\n"
-                    ],
-                    [
-                        70,
-                        "          livenessProbe:\n"
-                    ],
-                    [
-                        71,
-                        "            httpGet: { path: /health, port: http }\n"
-                    ],
-                    [
-                        72,
-                        "            periodSeconds: 20\n"
-                    ],
-                    [
-                        73,
-                        "            timeoutSeconds: 3\n"
-                    ],
-                    [
-                        74,
-                        "          readinessProbe:\n"
-                    ],
-                    [
-                        75,
-                        "            httpGet: { path: /health, port: http }\n"
-                    ],
-                    [
-                        76,
-                        "            periodSeconds: 10\n"
-                    ],
-                    [
-                        77,
-                        "            timeoutSeconds: 3\n"
-                    ],
-                    [
-                        78,
-                        "          volumeMounts:\n"
-                    ],
-                    [
-                        79,
-                        "            - { name: data, mountPath: /data }\n"
-                    ],
-                    [
-                        80,
-                        "            - { name: tmp, mountPath: /tmp }\n"
-                    ],
-                    [
-                        81,
-                        "            - { name: secrets, mountPath: /var/run/secrets/vulntracker, readOnly: true }\n"
-                    ],
-                    [
-                        82,
-                        "      volumes:\n"
-                    ],
-                    [
-                        83,
-                        "        - name: data\n"
-                    ],
-                    [
-                        84,
-                        "          emptyDir: { sizeLimit: 256Mi }\n"
-                    ],
-                    [
-                        85,
-                        "        - name: tmp\n"
-                    ],
-                    [
-                        86,
-                        "          emptyDir: { sizeLimit: 16Mi }\n"
-                    ],
-                    [
-                        87,
-                        "        - name: secrets\n"
-                    ],
-                    [
-                        88,
-                        "          secret:\n"
-                    ],
-                    [
-                        89,
-                        "            secretName: release-name-vulntracker-secrets\n"
-                    ],
-                    [
-                        90,
-                        "            defaultMode: 0440\n"
-                    ]
-                ],
-                "file_path": "/vulntracker/templates/deployment.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/deployment.yaml",
-                "repo_file_path": "/vulntracker/templates/deployment.yaml",
-                "file_line_range": [
-                    3,
-                    90
-                ],
-                "resource": "Deployment.default.release-name-vulntracker",
-                "evaluations": {},
-                "check_class": "checkov.kubernetes.checks.resource.k8s.ImagePullPolicyAlways",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-14",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV_K8S_21",
-                "bc_check_id": "BC_K8S_20",
-                "check_name": "The default namespace should not be used",
-                "check_result": {
-                    "result": "FAILED",
-                    "evaluated_keys": []
-                },
-                "code_block": [
-                    [
-                        3,
-                        "apiVersion: v1\n"
-                    ],
-                    [
-                        4,
-                        "kind: Service\n"
-                    ],
-                    [
-                        5,
-                        "metadata:\n"
-                    ],
-                    [
-                        6,
-                        "  name: release-name-vulntracker\n"
-                    ],
-                    [
-                        7,
-                        "  labels:\n"
-                    ],
-                    [
-                        8,
-                        "    app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        9,
-                        "    app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        10,
-                        "    app.kubernetes.io/version: \"1.0.0\"\n"
-                    ],
-                    [
-                        11,
-                        "    app.kubernetes.io/managed-by: Helm\n"
-                    ],
-                    [
-                        12,
-                        "spec:\n"
-                    ],
-                    [
-                        13,
-                        "  type: ClusterIP\n"
-                    ],
-                    [
-                        14,
-                        "  selector:\n"
-                    ],
-                    [
-                        15,
-                        "    app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        16,
-                        "    app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        17,
-                        "  ports:\n"
-                    ],
-                    [
-                        18,
-                        "    - name: http\n"
-                    ],
-                    [
-                        19,
-                        "      port: 8000\n"
-                    ],
-                    [
-                        20,
-                        "      targetPort: http\n"
-                    ]
-                ],
-                "file_path": "/vulntracker/templates/service.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/service.yaml",
-                "repo_file_path": "/vulntracker/templates/service.yaml",
-                "file_line_range": [
-                    3,
-                    20
-                ],
-                "resource": "Service.default.release-name-vulntracker",
-                "evaluations": {},
-                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-20",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
-            },
-            {
-                "check_id": "CKV_K8S_21",
-                "bc_check_id": "BC_K8S_20",
-                "check_name": "The default namespace should not be used",
-                "check_result": {
-                    "result": "FAILED",
-                    "evaluated_keys": []
-                },
-                "code_block": [
-                    [
-                        3,
-                        "apiVersion: v1\n"
-                    ],
-                    [
-                        4,
-                        "kind: ServiceAccount\n"
-                    ],
-                    [
-                        5,
-                        "metadata:\n"
-                    ],
-                    [
-                        6,
-                        "  name: release-name-vulntracker\n"
-                    ],
-                    [
-                        7,
-                        "  labels:\n"
-                    ],
-                    [
-                        8,
-                        "    app.kubernetes.io/name: vulntracker\n"
-                    ],
-                    [
-                        9,
-                        "    app.kubernetes.io/instance: release-name\n"
-                    ],
-                    [
-                        10,
-                        "    app.kubernetes.io/version: \"1.0.0\"\n"
-                    ],
-                    [
-                        11,
-                        "    app.kubernetes.io/managed-by: Helm\n"
-                    ],
-                    [
-                        12,
-                        "automountServiceAccountToken: false\n"
-                    ]
-                ],
-                "file_path": "/vulntracker/templates/serviceaccount.yaml",
-                "file_abs_path": "/tmp/tmpzgyuqqk1/vulntracker/templates/serviceaccount.yaml",
-                "repo_file_path": "/vulntracker/templates/serviceaccount.yaml",
-                "file_line_range": [
-                    3,
-                    12
-                ],
-                "resource": "ServiceAccount.default.release-name-vulntracker",
-                "evaluations": {},
-                "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-20",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": null
             }
         ],
         "skipped_checks": [],
         "parsing_errors": []
     },
     "summary": {
-        "passed": 90,
-        "failed": 6,
+        "passed": 91,
+        "failed": 5,
         "skipped": 0,
         "parsing_errors": 0,
         "resource_count": 7,

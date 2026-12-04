@@ -1,0 +1,10 @@
+# Gitleaks configuration. Extends the default ruleset; only the paths below are excluded.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Scanner output and a test fixture; neither contains a live credential."
+paths = [
+  '''^reports/''',                          # raw scan output: hashes and IDs look like API keys
+  '''^tests/test_share_hardening\.py$''',   # sample token used to test log redaction
+]
