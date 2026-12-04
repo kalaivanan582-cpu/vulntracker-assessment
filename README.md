@@ -1,239 +1,114 @@
-# Security Automation Engineer — Take-Home Assignment
+# VulnTracker
 
-Welcome. This assignment is designed to reflect the real work of a Lead Security Automation Engineer: extending an existing service, identifying and assessing security risks, remediating them with code, and deploying it securely. There are no trick questions — we are evaluating your depth of knowledge, your judgment under constraints, and your ability to communicate risk.
+A small system for managing vulnerability scan results, built as a security-engineering exercise.
 
-**Estimated time: 4–6 hours.** We respect your time. If you find yourself going significantly over, scope down rather than rushing.
+- **`app/`**: Python/FastAPI REST API. Users log scan findings, track remediation and share a finding with an
+  outsider through an expiring link.
+- **`notify/`**: Node.js/Express notification service that sends webhook events when scans change.
+- **`Dockerfile`**, **`helm/`**: container image and Kubernetes deployment for the API.
+- **`docs/`**: security findings, remediation plan and executive summary.
+- **`reports/`**: raw scanner output (see [Security scans](#security-scans)).
 
----
+| Document | Read it for |
+|---|---|
+| [`docs/executive-summary.md`](docs/executive-summary.md) | Five-minute, non-technical view of risk before and after |
+| [`docs/findings.md`](docs/findings.md) | Every finding with severity, business impact and status |
+| [`docs/remediation-plan.md`](docs/remediation-plan.md) | What was not fixed, and why |
 
-## Background
+## Quick start
 
-**VulnTracker** is a two-service system for managing vulnerability scan results:
-
-- **`app/`** — Python/FastAPI REST API. Security teams use it to log findings, track remediation, and share reports with stakeholders.
-- **`notify/`** — Node.js/Express notification service. Intended to dispatch webhook events to registered endpoints when scan records are created or updated.
-
-Both services are working but imperfect internal prototypes. Neither has gone through a formal security review. The Python API calls the notification service in the background whenever a scan is created or updated — start both services to see the full flow.
-
----
-
-## Getting Started
-
-**Create your own repository for this assignment.** Do not fork — your solution must be in a fresh repo. You may use the starter code as a base, but your work must be in your own repo.
+Requires Python **3.11**, Node.js 20+ and Docker.
 
 ```bash
-# 1. Clone the assignment repo locally
-git clone https://github.com/cloudtriquetra/asa-assignment.git
-cd asa-assignment
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
 
-# 2. Point it at your own new GitHub repo (create one first at github.com)
-git remote set-url origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+# The API refuses to start without a signing secret (>= 32 characters).
+export SECRET_KEY="$(openssl rand -hex 32)"
+cd app && uvicorn main:app --reload        # http://localhost:8000  (docs at /docs)
 ```
 
-From here, work on your own repo and share its URL when you submit.
+The API must be started from inside `app/` because its modules use bare imports.
 
-**Requirements:** Python 3.11 (exactly — see CI), Node.js 20+, Docker
-
-**Python API (`app/`)**
+Notification service (optional):
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+cd notify && npm install && npm start      # http://localhost:3001
 ```
 
-The API must be started from inside the `app/` directory — the modules use bare imports and won't resolve from the repo root:
+## Tests
 
 ```bash
-cd app
-uvicorn main:app --reload
+pytest tests/ -v                           # from the repo root; 50 tests
+cd notify && npm test                      # 9 tests; stop a running notify service first (same port)
 ```
 
-Available at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
+The Python tests set a throw-away `SECRET_KEY` themselves (`tests/conftest.py`) and use a temporary SQLite file.
 
-Run the Python test suite from the **repo root**:
+## Configuration
+
+| Variable | Required | Default | Meaning |
+|---|---|---|---|
+| `SECRET_KEY` or `SECRET_KEY_FILE` | **yes** | none | JWT signing secret, at least 32 characters. The `_FILE` form reads it from a mounted file (preferred in production) |
+| `PUBLIC_BASE_URL` | no | `http://localhost:8000` | Base of the `share_url` returned by the share endpoint |
+| `DATABASE_URL` | no | `sqlite:///./vulntracker.db` | SQLAlchemy database URL |
+| `NOTIFY_SERVICE_URL` | no | `http://localhost:3001` | Where scan events are sent |
+| `CORS_ALLOWED_ORIGINS` | no | empty (no cross-origin access) | Comma-separated list of allowed browser origins |
+
+## Shared Report Link
+
+| Method | Path | Auth | Behaviour |
+|---|---|---|---|
+| `POST` | `/scans/{scan_id}/share` | Bearer token | Creates a link for one of **your own** scans. Optional body `{"password": "..."}` (8 to 72 bytes). Returns `201 {"share_url": "..."}` |
+| `GET` | `/share/{token}` | none | Returns the scan if the link is valid and under 24 hours old. If the link has a password, add `?password=...` |
 
 ```bash
-pytest tests/ -v
+TOKEN=...   # from POST /auth/login
+curl -s -X POST localhost:8000/scans/1/share -H "Authorization: Bearer $TOKEN" \
+     -H 'Content-Type: application/json' -d '{"password": "correct-horse"}'
+curl -s "http://localhost:8000/share/<token>?password=correct-horse"
 ```
 
-**Notification Service (`notify/`)**
+**`share_url` base: decision.** The URL is built from the `PUBLIC_BASE_URL` setting (default
+`http://localhost:8000`), **not** from the incoming request's `Host` header. A `Host` header is chosen by the
+caller, so trusting it would let an attacker make the API hand out links that point at their own server (host-header
+injection). Set `PUBLIC_BASE_URL` to the real public address when deploying.
 
-```bash
-cd notify
-npm install
-npm start
-```
+Security properties:
 
-Available at `http://localhost:3001`.
+- The token is 256 bits from `secrets.token_urlsafe(32)`. **Only its SHA-256 hash is stored**, so a database leak does
+  not reveal working links.
+- Expiry is checked on the server on every request. Unknown, expired and orphaned links return the same `404`.
+- Passwords are stored as bcrypt hashes. A missing password returns `401`, a wrong one `403`. After 5 wrong
+  attempts a link is locked for 15 minutes (`429`).
+- Only a whitelist of fields is returned. The owner and the internal remediation notes are never included.
+- Every response from the public endpoint, errors included, carries `Cache-Control: no-store` and
+  `Referrer-Policy: no-referrer`.
+- Tokens and passwords are redacted from the server's access log.
 
-Run the Node.js test suite (stop the notify service first if it is running — the test suite starts its own server on the same port):
-
-```bash
-cd notify
-npm test
-```
-
----
-
-## Your Tasks
-
-### Task 1 — Extend the App _(~1–1.5 hrs)_
-
-Implement the **"Shared Report Link"** feature:
-
-> As a VulnTracker user, I want to share a specific scan result with an external stakeholder (e.g. a customer or auditor) via a unique link. The link must expire after **24 hours** and must support **optional password protection**.
-
-Add the following endpoints to the app:
-
-| Method | Path                     | Auth          | Description                                                                                                              |
-| ------ | ------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `POST` | `/scans/{scan_id}/share` | Bearer token  | Generate a share token for a scan. Accepts optional `password` in the request body. Returns `{ "share_url": "..." }`     |
-| `GET`  | `/share/{token}`         | None (public) | Return the scan data if the token is valid and not expired. If password-protected, require a `password` query parameter. |
-
-Implementation choices are yours. We will read and evaluate the code you write here — including the security properties of your implementation. For the `share_url` value, use the incoming request's host, or hard-code `http://localhost:8000` for the prototype — document whichever you choose.
-
----
-
-### Task 2 — Security Analysis _(~1.5 hrs)_
-
-#### 2a. Run the required scans
-
-You must run **all four** of the following scan categories. Select an appropriate open-source or free-tier tool for each — your tool choices are part of the evaluation.
-
-| Scan type                                      | What it covers                                                                         |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| **Static Application Security Testing (SAST)** | Source code — identify insecure coding patterns, injection risks, hardcoded secrets    |
-| **Dependency / SCA vulnerability scan**        | Third-party packages — known CVEs in pinned dependencies                               |
-| **Container image scan**                       | The Docker image you build — OS packages, installed libraries, misconfigurations       |
-| **Infrastructure-as-Code (IaC) security scan** | Your Helm chart or Terraform — misconfigurations, insecure defaults, policy violations. Complete Task 4 first, then run this scan. |
-
-Save the raw JSON output of each tool to the `reports/` directory, named clearly by scan type:
-
-```
-reports/
-├── sast.<tool>.json
-├── sca.<tool>.json
-├── container.<tool>.json
-└── iac.<tool>.json
-```
-
-#### 2b. Prioritised findings
-
-Write a `docs/findings.md` with a table of security findings, sourced from your scans and your own manual review. For each finding:
-
-- Tool and scan type that detected it (or "manual")
-- Severity (your assessment — justify it)
-- Business impact in the context of _this specific application_
-- Whether it is in the starter code or in your new feature
-
-**Do not copy-paste tool output.** We are evaluating your ability to interpret findings and apply business context to prioritisation — not your ability to run a command.
-
----
-
-### Task 3 — Remediate _(~1 hr)_
-
-- Fix **at least 3 critical or high severity findings** in code. Show the changes clearly (they will be visible in your git diff / PR).
-- At least one fix must be in the code you wrote in Task 1.
-- For findings you do not fix, document why in `docs/remediation-plan.md`: what is the residual risk, what effort would remediation require, and what compensating controls (if any) exist?
-
----
-
-### Task 4 — Containerisation and Deployment Artifacts _(~30–45 min)_
-
-#### Dockerfile (mandatory)
-
-Write a production-grade `Dockerfile` for the **Python FastAPI service** (`app/`). It must:
-
-- Use a minimal, pinned base image
-- Run as a non-root user
-- Include a `HEALTHCHECK`
-- Not embed secrets or credentials
-
-The container image must build successfully and the app must be reachable via `docker run`. Include build and run instructions in your README.
-
-#### Infrastructure
-
-Add either a `terraform/` or `helm/` directory (your choice) that could deploy this service to a Kubernetes cluster or cloud environment. Your deployment must:
-
-- Source secrets from a secrets manager (not hardcoded in manifests or env vars)
-- Restrict network ingress to only what is required
-- Define resource limits and security contexts
-
----
-
-### Task 5 — Executive Summary _(~30 min)_
-
-Write `docs/executive-summary.md` as if you are presenting to a CISO who has 5 minutes.
-
-Cover:
-
-1. The overall security posture of the application before and after your work
-2. The top 3 residual risks and the reason they were not fully remediated
-3. Your recommended next steps if this were a real production service
-
-No jargon. No tool names in the first paragraph. Your audience cares about business risk, not CVE numbers.
-
----
-
-## Submission
-
-Push your completed solution to your own GitHub repository and share the URL with us. Your repository must contain:
-
-```
-/
-├── app/                        # extended Python API code
-├── notify/                     # Node.js notification service (no changes required)
-├── Dockerfile                  # mandatory (may cover one or both services)
-├── reports/
-│   ├── sast.<tool>.json
-│   ├── sca.<tool>.json
-│   ├── container.<tool>.json
-│   └── iac.<tool>.json
-├── terraform/  OR  helm/
-├── docs/
-│   ├── findings.md
-│   ├── remediation-plan.md
-│   └── executive-summary.md
-├── tests/                      # updated if you added Python tests
-└── README.md                   # update with Docker build/run instructions
-```
-
-CI must pass (green) on your repo before submission.
-
----
-
-## What We Are Looking For
-
-We are not grading on volume. We are grading on judgment.
-
-- **Security depth**: Did you find the real issues? Did you prioritise them correctly for this application?
-- **Implementation security**: Does your new feature introduce, or avoid, new vulnerabilities?
-- **Remediation quality**: Are your fixes correct and complete? Are your deferral reasons honest?
-- **Deployment security**: Does your container and infrastructure configuration reflect real-world security practices?
-- **Communication**: Would a non-technical executive understand your summary?
-
-Good luck. If anything in the brief is ambiguous, document your assumption and proceed.
-
----
+Known limits (documented in [`docs/remediation-plan.md`](docs/remediation-plan.md), R-05): the password is sent in the
+query string because the specification requires it; the lockout counter is in memory; links cannot be revoked early.
 
 ## Docker
 
-Build and run the API (from the repo root):
+Build and run the API from the repo root:
 
 ```bash
 docker build -t vulntracker:1.0.0 .
 docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" vulntracker:1.0.0
 ```
 
-Then open http://localhost:8000/docs. The image runs as a non-root user (UID 10001),
-has a built-in `HEALTHCHECK` on `/health`, and stores its SQLite database in `/data`.
-No secrets are baked into the image. Set `PUBLIC_BASE_URL` to control the base of
-share links (default `http://localhost:8000`; it is never taken from the request Host header):
+Then open http://localhost:8000/docs. The image:
+
+- uses a minimal base, `python:3.11-slim-bookworm`, **pinned by digest**, in a multi-stage build;
+- runs as a non-root user (UID 10001) and has a `HEALTHCHECK` on `/health`;
+- contains no secrets: `SECRET_KEY` is supplied at run time, and the app exits at start-up if it is missing;
+- has `pip`, `setuptools` and `wheel` removed from the final stage;
+- keeps its SQLite file in `/data` (ephemeral unless you mount a volume).
 
 ```bash
-docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" -e PUBLIC_BASE_URL=https://vulntracker.example.com vulntracker:1.0.0
+docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" \
+  -e PUBLIC_BASE_URL=https://vulntracker.example.com vulntracker:1.0.0
 ```
 
 ## Kubernetes (Helm)
@@ -241,4 +116,54 @@ docker run --rm -p 8000:8000 -e SECRET_KEY="$(openssl rand -hex 32)" -e PUBLIC_B
 ```bash
 helm lint helm/vulntracker
 helm template vulntracker helm/vulntracker --namespace vulntracker
+helm install vulntracker helm/vulntracker --namespace vulntracker --create-namespace \
+  --set image.digest=sha256:<digest-from-your-registry> --set ingress.host=vulntracker.example.com
 ```
+
+- **Secrets** come from a secrets manager (AWS Secrets Manager in the defaults) through an External Secrets Operator
+  `ExternalSecret` (version 0.16 or later). They are mounted as **files**, and the app reads `SECRET_KEY_FILE`.
+  No secret value appears in the chart or in an environment variable. Create the entry
+  `vulntracker/prod` with a `secret_key` field first.
+- **Network:** a `NetworkPolicy` allows ingress only from the ingress-controller namespace on port 8000, and egress only
+  to DNS and the notification service.
+- **Hardening:** non-root, read-only root filesystem, all capabilities dropped, no privilege escalation, seccomp
+  `RuntimeDefault`, no service-account token, CPU and memory limits, health probes.
+- **One replica:** SQLite allows a single writer. See R-06 before scaling.
+- The chart does not deploy the notification service.
+
+## Security scans
+
+`scripts/run-scans.sh` runs every scan and writes raw JSON:
+
+```bash
+scripts/run-scans.sh                                   # before-fix results into reports/
+IMAGE=vulntracker:fixed scripts/run-scans.sh reports/after
+python3 scripts/summarize-scans.py reports/after       # counts
+```
+
+| Type | Tool | Output |
+|---|---|---|
+| SAST | Semgrep, Bandit | `sast.semgrep.json`, `sast.bandit.json` |
+| SCA | pip-audit, npm audit | `sca.pip-audit.json`, `sca.npm-audit.json` |
+| Container | Trivy | `container.trivy.json` |
+| IaC | Checkov | `iac.checkov.json` |
+| Secrets (bonus) | Gitleaks | `secrets.gitleaks.json` (values redacted) |
+
+**Layout:** the files directly in `reports/` are the **baseline, taken before any fix** (git tag `scan-baseline`).
+`reports/after/` holds the results after remediation. Tool choices are explained in
+[`docs/findings.md`](docs/findings.md). `.gitleaks.toml` excludes only the `reports/` folder and one test fixture.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs the Python tests on Python 3.11 and the Node tests on Node 20 for every push.
+Security scanning is **not yet part of CI** (see R-08).
+
+## Assumptions
+
+- The brief allowed either the request host or a fixed URL for `share_url`; I chose a configurable fixed base (above).
+- "Authenticated" does not mean "trusted": registration is open, so I rated bugs reachable by any logged-in user as
+  reachable by the internet.
+- Viewers of a share link see title, description, severity, status, CVE and component, but **not** remediation notes.
+- The notification service was left functionally unchanged as the brief said, apart from dependency upgrades and
+  removal of a credential leak.
+- The scans were run against a locally built image; the Helm chart was linted and policy-checked but not deployed.
